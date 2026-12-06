@@ -14,8 +14,10 @@ Interactive screening model of the Mewa-Changhe (Dhungesanghu) 132 kV double-cir
 - For every span: profile drawing, bottom conductor at maximum and everyday temperature, ground with a 90% accuracy band, trees, land cover, crossings, and the bottom-conductor height above ground every 5 m
 - For every tower: minimum type by line angle, ground level, bottom-conductor level, weight and wind span, site slope, MUTM 87E and WGS84 coordinates
 - Tower spotting: smallest body extension (0, +3, +6, +9 m) per tower to reach the required clearance
+- Stringing notes per span: crossings that need a guard structure or shutdown, access for drums and machines, gullies, steep spans, forest clearing, houses in the right of way
+- Sag and tension at other conductor temperatures for every span
 - Long section of the whole line, sortable span and tower tables
-- Nepal context: rules, NEA practice, forest clearance, drone rules, season and site risks, with sources
+- Nepal context: project status, clearance and right-of-way rules, NEA design and stringing practice, forest clearance, season and site risks, with sources
 - Exports: DXF long profile, PLS-CADD terrain points and staking table, CSV tables, Google Earth 3D KML
 
 ## How it works (short)

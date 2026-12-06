@@ -229,11 +229,10 @@ footer a{color:var(--ink-2)}
       <ul>
         <li>About 72% of this route is under forest (ESA WorldCover). Trees in the right of way need forest clearance: the Division Forest Office certifies the tree inventory, approval now sits with the provincial ministry, and transmission lines must replant 10 trees per tree felled (or pay into the Forest Development Fund). <a href="https://english.ratopati.com/story/47356/new-rules-on-forest-use-facilitation-of-land-use-for-development-projects-and-mineral-based-industries">Ratopati 2026</a>, <a href="https://theannapurnaexpress.com/story/55813">Annapurna Express</a>. Forest clearance is one of the reported causes of this line's delay.</li>
       </ul>
-      <h3>Stringing and drones in Nepal</h3>
+      <h3>Stringing practice in Nepal</h3>
       <ul>
-        <li>NEA specifications require tension stringing, but allow manual stringing in hilly or forest terrain with the employer's approval. <a href="http://web.archive.org/web/20240627011854/https://www.nea.org.np/admin/assets/uploads/supportive_docs/1660113050_Volume%20II%20A_compressed%20(1).pdf">Kohalpur-Nepalgunj Vol. II(A)</a></li>
-        <li>Drones have already strung pilot lines in Nepal: across the Tamor river on the Kabeli corridor in Hilihang, Panchthar, near this line (2019) <a href="https://thehimalayantimes.com/ampArticle/252048">Himalayan Times</a>, and a 1,235 m span over the Mailung Khola gorge on the Chilime-Trishuli 220 kV line (2024) <a href="https://ictframe.com/?p=64464">ICT Frame</a>.</li>
-        <li>CAAN rules: every drone must be registered; standard flights are within sight, at most 100 m above ground, within 300 m of the pilot, by day, and not over crowds. Dropping anything hazardous is banned. Flight approval is separate: the District Administration Office approves small drones (up to 2 kg) up to 200 ft, and the Home Ministry approves everything else. <a href="http://web.archive.org/web/20220629090042/https://caanepal.gov.np/storage/app/media/drone/UAS%20Requirement%20final.pdf">CAAN UAS Requirements</a>, <a href="https://nitipartners.com/?p=10162">Niti Partners</a>. Each span sheet lists where these limits apply.</li>
+        <li>NEA 132 kV specifications require tension stringing (puller and tensioner), and allow manual stringing in hilly or forest terrain with the employer's approval. <a href="http://web.archive.org/web/20240627011854/https://www.nea.org.np/admin/assets/uploads/supportive_docs/1660113050_Volume%20II%20A_compressed%20(1).pdf">Kohalpur-Nepalgunj Vol. II(A)</a></li>
+        <li>On this line about 5 km had been strung by June 2026 (see Project status). The stringing notes on each span sheet list what affects the remaining spans: crossings needing guard structures or shutdowns, access for drums and machines, gullies, steep spans, forest clearing and houses in the right of way.</li>
       </ul>
       <h3>Season and site risks</h3>
       <ul>
@@ -302,9 +301,9 @@ const g = 9.80665;
 // H2^2 [H2 - H1 + EA w^2 L^2 cos^3(psi) / (24 H1^2) + EA alpha dt cos(psi)] = EA w^2 L^2 cos^3(psi) / 24
 // Everyday tension is applied to the conductor tension along the slope, so H1 = EDS x UTS x cos(psi) (conservative).
 function H1of(cp){return A.eds/100*A.uts*1000*cp}
-function solveH(L,cp=1){
+function solveH(L,cp=1,t2=A.tMax){
   const w = A.mass*g, EA = A.E*1000*A.area, H1 = H1of(cp), c3=cp*cp*cp;
-  const K = EA*w*w*L*L*c3/(24*H1*H1) - H1 + A.alpha*1e-6*EA*(A.tMax-A.tEds)*cp;
+  const K = EA*w*w*L*L*c3/(24*H1*H1) - H1 + A.alpha*1e-6*EA*(t2-A.tEds)*cp;
   const M = EA*w*w*L*L*c3/24;
   let H = H1; for(let i=0;i<60;i++){const f=H*H*(H+K)-M, d=3*H*H+2*K*H; const n=H-f/d; if(Math.abs(n-H)<1e-6){H=n;break} H=n>1?n:H/2}
   return H;
@@ -342,21 +341,23 @@ function calcSpan(s){
   return {Tsup:Hmax/cp,hump,humpX,spread,minLo:mp_.cLo,minHi:mp_.cHi,gChange:pts[M].g-pts[0].g,forest,forestPct:forest/L*100,lcLen,tallest,minT,treeCut,rowHa:forest*A.row/10000,need:Math.max(0,A.req-min.c),L,zA,zB,dh,Hmax,Heds,pts,min,sagMax,sagEds,x0,slopeLen,condLen,depth,cross,st,maxH,
           angle:Math.atan2(dh,L)*180/Math.PI, tensPctMax:Hmax/(A.uts*1000)*100};
 }
-function droneRating(s,c){
+function stringingNotes(s,c){
+  // Method-neutral stringing assessment from mapped crossings, terrain, access, forest and buildings.
   const r=[]; let sc=0;
-  if(s.L>=450){sc+=2;r.push(`Long span, ${fmt(s.L,0)} m`)}
-  if(s.cross.some(x=>x.kind==='water')){sc+=2;r.push('Crosses a stream: no need to wade or rig across water')}
-  if(s.cross.some(x=>x.kind==='road')){sc+=1;r.push('Crosses a road or track: pilot line can be flown over without stopping traffic for long')}
-  if(c.depth>=30){sc+=2;r.push(`Deep gully, ground up to ${fmt(c.depth,0)} m below the line between towers`)}
-  if(Math.abs(c.dh)>=120){sc+=1;r.push(`Steep: ${fmt(Math.abs(c.dh),0)} m height difference between towers`)}
+  const pw=s.cross.filter(x=>x.kind==='power').length, rd=s.cross.filter(x=>x.kind==='road').length, wt=s.cross.filter(x=>x.kind==='water').length;
+  if(pw){sc+=2;r.push(`Crosses ${pw>1?pw+' existing power lines':'an existing power line'} (OpenStreetMap): stringing needs a shutdown of that line or a guard structure, agreed with its owner before pulling.`)}
+  if(rd){sc+=1;r.push(`Crosses ${rd>1?rd+' roads or tracks':'a road or track'}: put up a guard structure (scaffold) and arrange traffic control while the rope and conductor are pulled over it.`)}
+  if(wt){sc+=1;r.push(`Crosses ${wt>1?wt+' streams':'a stream'}: plan how the pilot rope gets across, and keep the conductor clear of the water while pulling.`)}
+  if(s.L>=450){sc+=2;r.push(`Long span (${fmt(s.L,0)} m): longer rope and pulling length, and sag changes more with temperature, so sag must be checked carefully.`)}
+  if(c.depth>=30){sc+=2;r.push(`Deep gully (ground up to ${fmt(c.depth,0)} m below the line between towers): the rope and conductor hang low while being pulled and can snag on trees or rocks, so keep enough back tension.`)}
+  if(Math.abs(c.dh)>=120){sc+=1;r.push(`Steep span (${fmt(Math.abs(c.dh),0)} m height difference between attachment points): sag with inclined-span values, and check the weight-span and uplift figures of both towers.`)}
   const ra=T[s.a].road, rb=T[s.b].road;
-  if(Math.min(ra,rb)>=400){sc+=2;r.push(`Poor access: nearest mapped road ${fmt(Math.min(ra,rb),0)} m from either tower`)}
-  if(c.forestPct>=50){sc+=1;r.push(`Forest under ${fmt(c.forestPct,0)}% of the span, trees up to ${c.tallest} m: pulling rope by hand through forest is slow`)}
-  if(s.b15>0){sc+=1;r.push(`${s.b15} building${s.b15>1?'s':''} inside the 18 m right of way (from OpenStreetMap): a drone avoids dragging rope over roofs. Houses are not allowed in the right of way (Land Use Regulation amendment 2025) and a line may not pass over a house (Electricity Regulation 2050 Rule 52), so confirm on site.`)}
-  const permit=[]; if(c.maxH>100) permit.push(`Conductor reaches ${fmt(c.maxH,0)} m above ground: above CAAN's 100 m standard flight height, so the pilot-line flight needs special permission`); if(s.L>300) permit.push(`Span ${fmt(s.L,0)} m: more than CAAN's 300 m standard distance from the pilot if flown from one tower; fly from near mid-span or get special permission`);
+  if(Math.min(ra,rb)>=400){sc+=2;r.push(`Poor access (nearest mapped road ${fmt(Math.min(ra,rb),0)} m from either tower): drums, puller and tensioner cannot easily reach, so expect manual handling or a temporary track.`)}
+  if(c.forestPct>=50){sc+=1;r.push(`Forest under ${fmt(c.forestPct,0)}% of the span (trees up to ${c.tallest} m): the corridor must be cleared, with forest clearance approval, before pulling.`)}
+  if(s.b15>0){sc+=1;r.push(`${s.b15} building${s.b15>1?'s':''} inside the 18 m right of way (OpenStreetMap): houses are not allowed in the right of way and a line may not pass over a house (Electricity Regulation 2050 Rule 52), so this must be resolved before stringing. Confirm on site.`)}
   const lvl = sc>=4?'High':(sc>=2?'Medium':'Low');
-  if(!r.length) r.push('Short, accessible span: conventional manual pulling is practical');
-  return {lvl,sc,r,permit};
+  if(!r.length) r.push('Short, accessible span with no mapped crossings: straightforward stringing.');
+  return {lvl,sc,r};
 }
 function weightSpans(C){
   // weight span at tower i (max temp) = (L_back - x0_back) + x0_ahead
@@ -368,7 +369,7 @@ function weightSpans(C){
   });
 }
 let C=[], W=[], R=[];
-function recompute(){ C=S.map(calcSpan); W=weightSpans(C); R=S.map((s,i)=>droneRating(s,C[i])); }
+function recompute(){ C=S.map(calcSpan); W=weightSpans(C); R=S.map((s,i)=>stringingNotes(s,C[i])); }
 
 /* ---------- helpers ---------- */
 const ICON={ok:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
@@ -441,6 +442,18 @@ function stations(i,step){
   const mk=c.pts.findIndex(p=>p.x===c.min.x); if(mk>0) set.add(mk);
   return [...set].sort((a,b)=>a-b).map(k=>c.pts[k]);
 }
+function sagTempTable(i,forPrint){
+  const s=S[i],c=C[i],L=s.L,cp=L/Math.sqrt(L*L+c.dh*c.dh),q=A.mass*g/cp;
+  const temps=[...new Set([0,15,A.tEds,50,A.tMax])].sort((a,b)=>a-b);
+  const H=temps.map(tc=>solveH(L,cp,tc));
+  return `<h3 style="margin:var(--s4) 0 var(--s2)">Sag and tension at other conductor temperatures</h3>
+   <div class="sttbl" style="max-height:none"><table><thead><tr><th class="l">Conductor temperature</th>${temps.map(tc=>`<th>${tc}°C</th>`).join('')}</tr></thead><tbody>
+   <tr><td class="l">Mid-span sag (m)</td>${H.map(h=>`<td>${fmt(q*L*L/(8*h),2)}</td>`).join('')}</tr>
+   <tr><td class="l">Horizontal tension (kN)</td>${H.map(h=>`<td>${fmt(h/1000,1)}</td>`).join('')}</tr>
+   <tr><td class="l">Conductor tension (% of breaking strength)</td>${H.map(h=>`<td>${fmt(h/cp/(A.uts*1000)*100,1)}</td>`).join('')}</tr>
+   </tbody></table></div>
+   <p class="small" style="margin:6px 0 0">Final values (after creep), no wind or ice, from the same state-change equation, starting at ${A.eds}% of breaking strength at ${A.tEds}°C. Sagging on site must use the approved initial stringing chart, which allows for creep.</p>`;
+}
 function stationTable(i,step,forPrint){
   const s=S[i],c=C[i],ta=T[s.a];
   const rows=stations(i,step).map(p=>{const cls=p.c<A.req?'st-bad':(p.c-ERR()<A.req?'st-warn':'');const isMin=p.x===c.min.x;
@@ -462,7 +475,7 @@ function spanHTML(i,forPrint=false){
     <div><b>${fmt(c.sagMax,1)} m</b><span>mid-span sag at ${A.tMax}°C</span></div>
   </div>
   ${c.st==='chk'?`<p class="notice" style="border-color:#6A1B9A;background:#F7F0FA;color:#3D1A4F"><b>Tower position needs checking.</b> The ground ${fmt(c.humpX,0)} m from ${ta.id} is ${fmt(c.hump,0)} m higher than the line joining the two cross-arms, more than the ±${fmt(ERR(),1)} m terrain accuracy. A built line cannot pass through a ridge, so either a tower in the KMZ is not at its real position, a tower is missing here, or the terrain data is wrong. Get the surveyed coordinates for ${ta.id} and ${tb.id}.</p>`:''}
-  <p style="margin:0 0 var(--s3)">${badge(c.st)} <span class="small">Required ${fmt(A.req,1)} m. Drone stringing value: <b>${r.lvl}</b></span></p>
+  <p style="margin:0 0 var(--s3)">${badge(c.st)} <span class="small">Required ${fmt(A.req,1)} m. Stringing difficulty: <b>${r.lvl}</b></span></p>
   ${spanSVG(i, forPrint?1000:640, forPrint?300:330, !forPrint)}
   <div class="legend" style="margin:6px 0 var(--s4)">
     <span><i style="border-color:var(--hot)"></i>Bottom conductor at ${A.tMax}°C</span>
@@ -511,8 +524,9 @@ function spanHTML(i,forPrint=false){
       ${kv('Position (WGS84)',`${t.lat.toFixed(6)}, ${t.lon.toFixed(6)}`)}${kv('MUTM 87E (as in schedule)',`${XTRA.tw[k].mE.toFixed(3)} E, ${XTRA.tw[k].mN.toFixed(3)} N`)}</dl>
       ${forPrint?'':`<label class="ext">Body extension (m) <input type="number" step="1" min="0" max="25" data-ext="${t.id}" value="${+EXT[t.id]||0}"></label>`}</div>`}).join('')}
   </div>
-  <h3 style="margin:var(--s4) 0 0">Drone stringing: ${r.lvl}</h3>
-  <ul class="reasons">${r.r.map(x=>`<li>${x}</li>`).join('')}</ul>${r.permit.length?`<h3 style="margin:var(--s3) 0 0">Drone flight permit notes (Nepal)</h3><ul class="reasons">${r.permit.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
+  ${sagTempTable(i,forPrint)}
+  <h3 style="margin:var(--s4) 0 0">Stringing notes: ${r.lvl} difficulty</h3>
+  <ul class="reasons">${r.r.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 }
 function renderSpan(){
   const b=document.getElementById('spanBody'); b.innerHTML=spanHTML(cur);
@@ -573,7 +587,7 @@ const COLS=[
  ['Extra height needed m',(s,c)=>c.need>0?'+'+fmt(c.need,1):'-',(s,i)=>C[i].need],
  ['Forest %',(s,c)=>fmt(c.forestPct,0),(s,i)=>C[i].forestPct],['Tallest tree m',(s,c)=>c.tallest||'-',(s,i)=>C[i].tallest],['Tree clearance m',(s,c)=>c.tallest?fmt(c.minT.c,1):'-',(s,i)=>C[i].minT.c],
  ['Gully depth m',(s,c)=>fmt(c.depth,0),(s,i)=>C[i].depth],['Crossings',(s)=>s.cross.map(x=>esc(x.label)).join(', ')||'-',s=>s.cross.length,'l'],
- ['Buildings in RoW',(s)=>s.b15,s=>s.b15],['Drone value',(s,c,r)=>r.lvl,(s,i)=>R[i].sc,'l']];
+ ['Buildings in RoW',(s)=>s.b15,s=>s.b15],['Stringing difficulty',(s,c,r)=>r.lvl,(s,i)=>R[i].sc,'l']];
 let sortK=null,sortD=1;
 function drawTable(){
   const th=document.querySelector('#tbl thead'), tb=document.querySelector('#tbl tbody');
@@ -593,7 +607,7 @@ function drawFacts(){
   const up=W.filter(w=>w.weight<0).length;
   document.getElementById('facts').innerHTML=[
     [fmt(tot/1000,2)+' km','route length'],['62 / 61','towers / spans'],[`${fmt(Math.min(...T.map((t,i)=>groundZ(i))),0)} to ${fmt(Math.max(...T.map((t,i)=>groundZ(i))),0)} m`,'ground level'],
-    [fmt(cond/1000,1)+' km','conductor, 6 phases'],[fmt(C.reduce((a,c)=>a+c.forest,0)/tot*100,0)+'%','of route under forest'],[fmt(C.reduce((a,c)=>a+c.rowHa,0),1)+' ha',`forest in ${A.row} m right of way`],[Math.max(...C.map(c=>c.tallest))+' m','tallest tree in corridor'],[C.filter(c=>c.st==='chk').length,'spans with a ridge between towers'],[`${bad} + ${warn}`,'spans below limit + needing survey check'],[up,'towers with uplift'],[hi,'high-value drone spans']]
+    [fmt(cond/1000,1)+' km','conductor, 6 phases'],[fmt(C.reduce((a,c)=>a+c.forest,0)/tot*100,0)+'%','of route under forest'],[fmt(C.reduce((a,c)=>a+c.rowHa,0),1)+' ha',`forest in ${A.row} m right of way`],[Math.max(...C.map(c=>c.tallest))+' m','tallest tree in corridor'],[C.filter(c=>c.st==='chk').length,'spans with a ridge between towers'],[`${bad} + ${warn}`,'spans below limit + needing survey check'],[up,'towers with uplift'],[hi,'spans with high stringing difficulty'],[`${S.reduce((a,s)=>a+s.cross.filter(x=>x.kind==='road').length,0)} / ${S.reduce((a,s)=>a+s.cross.filter(x=>x.kind==='water').length,0)} / ${S.reduce((a,s)=>a+s.cross.filter(x=>x.kind==='power').length,0)}`,'road / stream / power line crossings']]
     .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 }
 
@@ -651,7 +665,7 @@ document.getElementById('resetA').onclick=()=>fillForm(DEFAULTS);
 dlg.addEventListener('close',()=>{if(dlg.returnValue!=='ok')return; for(const k in DEFAULTS){if(k==='dem'){A.dem=form.elements.dem.value;continue} const v=parseFloat(form.elements[k].value); if(!isNaN(v)) A[k]=v} localStorage.setItem('mc_assume4',JSON.stringify(A));
   if(map&&map.setTerrain) map.setTerrain({source:'dem',exaggeration:A.exag}); refreshAll()});
 document.getElementById('btnCsv').onclick=()=>{
-  const h=['Span','From','To','Horizontal span m','Slope length m','Ground change m','Attachment diff m',`Sag ${A.tMax}C m`,`Sag ${A.tEds}C m`,`Tension ${A.tMax}C kN`,'Lowest clearance m','Extra height needed m','At m from start','Status','Gully depth m','Conductor per phase m','Crossings','Buildings in 18 m RoW','Drone value','Drone reasons'];
+  const h=['Span','From','To','Horizontal span m','Slope length m','Ground change m','Attachment diff m',`Sag ${A.tMax}C m`,`Sag ${A.tEds}C m`,`Tension ${A.tMax}C kN`,'Lowest clearance m','Extra height needed m','At m from start','Status','Gully depth m','Conductor per phase m','Crossings','Buildings in 18 m RoW','Stringing difficulty','Stringing notes'];
   const rows=S.map((s,i)=>{const c=C[i];return [s.id,T[s.a].id,T[s.b].id,s.L.toFixed(1),c.slopeLen.toFixed(1),c.gChange.toFixed(0),c.dh.toFixed(1),c.sagMax.toFixed(2),c.sagEds.toFixed(2),(c.Hmax/1000).toFixed(1),c.min.c.toFixed(2),c.need.toFixed(1),c.min.x.toFixed(0),STXT[c.st],c.depth.toFixed(0),c.condLen.toFixed(1),s.cross.map(x=>`${x.label} @${x.at}m`).join('; '),s.b15,R[i].lvl,R[i].r.join('; ')]});
   const csv=[h,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
   dl('Mewa-Changhe-span-analysis.csv','\ufeff'+csv,'text/csv');
