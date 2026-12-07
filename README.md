@@ -1,6 +1,6 @@
 # Mewa-Changhe 132 kV line: how high is the lowest wire above the ground?
 
-Heights of the lowest cross-arm at all 62 towers, and of the lowest wire along all 61 spans, of the Mewa-Changhe (Dhungesanghu) 132 kV double-circuit line in Taplejung, eastern Nepal. Worked out from the approved tower schedule Rev-03.
+Ground clearance of the Mewa-Changhe (Dhungesanghu) 132 kV double-circuit line in Taplejung, eastern Nepal: the height of the bottom cross-arm above the ground at all 62 towers, and of the lowest wire along all 61 spans. Worked out from the approved tower schedule Rev-03.
 
 **Open the page:** https://kesuj.github.io/mewa-changhe-132kv-clearance/
 
@@ -10,10 +10,12 @@ Heights of the lowest cross-arm at all 62 towers, and of the lowest wire along a
 
 ## The answer
 
-**At the towers.** The lowest cross-arm, which holds the lowest wire, is:
+**At the towers.** The bottom cross-arm (the lowest arm on the tower, which holds the lowest wire) is:
 
 - **17 to 26 m** above the ground by design, at the centre of the tower: 17 m on a normal tower, plus the extra height of that tower (0 to 9 m in the schedule).
 - **14 to 31 m** measured down the legs. Most towers stand on slopes, so their four legs differ in length. Down a leg, the height is 17 m plus the length of that leg.
+
+The schedule lists no leg lengths for AP1 and AP2, so those two towers have the height at the centre only.
 
 **Between the towers.** The lowest wire is about 14 m above the ground at its closest point on a typical span, when it is hottest (85°C) and hangs lowest. 52 of 61 spans have at least 7 m on the best estimate.
 
@@ -40,7 +42,7 @@ Heights of the lowest cross-arm at all 62 towers, and of the lowest wire along a
 | File | Contents |
 |---|---|
 | `index.html` | The page. Works offline apart from the 3D map and fonts |
-| `Mewa-Changhe-Height-Report.pdf` | The report: the answer, every tower, every span, a worked example, and what was assumed |
+| `Mewa-Changhe-Height-Report.pdf` | The report: the answer, every tower, every span, an example span, and what was assumed |
 | `Mewa-Changhe-Height.xlsx` | The Excel file: change the 17 m or the 7 m rule and every height recalculates |
 | `data/Mewa-Changhe-Rev03-towers.csv` | All 62 towers: height by design and down each leg |
 | `data/Mewa-Changhe-Rev03-spans.csv` | Closest point and range for all 61 spans |
