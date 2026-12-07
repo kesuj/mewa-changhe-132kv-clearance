@@ -24,7 +24,7 @@ header.top{padding-bottom:var(--s4);border-bottom:2px solid var(--ink)}
 .facts div{display:flex;flex-direction:column}.facts b{font-family:Archivo;font-stretch:112%;font-size:22px;font-weight:700}.facts span{color:var(--ink-3);font-size:13px}
 .actions{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
 .btn{border:1px solid var(--ink);background:var(--sheet);padding:7px 14px;border-radius:var(--radius);cursor:pointer}
-.btn:hover{background:var(--ink);color:var(--sheet)}.btn.primary{background:var(--ink);color:var(--sheet)}.btn.primary:hover{background:var(--hot);border-color:var(--hot)}
+a.btn{color:var(--ink);text-decoration:none;display:inline-block}.btn:hover{background:var(--ink);color:var(--sheet)}.btn.primary{background:var(--ink);color:var(--sheet)}.btn.primary:hover{background:var(--hot);border-color:var(--hot)}
 .panel{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius);margin-top:var(--s4)}
 .panel>.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule)}
 .panel>.bd{padding:var(--s4)}
@@ -82,6 +82,7 @@ details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px so
   <header class="top">
     <h1>How high is the power line above the ground?</h1>
     <p class="sub">Mewa-Changhe 132 kV line, Taplejung: 62 towers over 19 km. This page gives the height of the lowest wire above the ground: first at each tower, then between the towers. It is worked out from the approved tower schedule (Rev-03).</p>
+    <div class="actions"><a class="btn" href="Mewa-Changhe-Height-Report.pdf">Download the report (PDF)</a><a class="btn" href="Mewa-Changhe-Height.xlsx">Download the Excel file</a></div>
   </header>
 
   <section class="panel" aria-labelledby="twH">

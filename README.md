@@ -4,6 +4,10 @@ Heights of the lowest cross-arm at all 62 towers, and of the lowest wire along a
 
 **Open the page:** https://kesuj.github.io/mewa-changhe-132kv-clearance/
 
+**Report (PDF, 7 pages):** https://kesuj.github.io/mewa-changhe-132kv-clearance/Mewa-Changhe-Height-Report.pdf
+
+**Excel file (live formulas):** https://kesuj.github.io/mewa-changhe-132kv-clearance/Mewa-Changhe-Height.xlsx
+
 ## The answer
 
 **At the towers.** The lowest cross-arm, which holds the lowest wire, is:
@@ -36,6 +40,8 @@ Heights of the lowest cross-arm at all 62 towers, and of the lowest wire along a
 | File | Contents |
 |---|---|
 | `index.html` | The page. Works offline apart from the 3D map and fonts |
+| `Mewa-Changhe-Height-Report.pdf` | The report: the answer, every tower, every span, a worked example, and what was assumed |
+| `Mewa-Changhe-Height.xlsx` | The Excel file: change the 17 m or the 7 m rule and every height recalculates |
 | `data/Mewa-Changhe-Rev03-towers.csv` | All 62 towers: height by design and down each leg |
 | `data/Mewa-Changhe-Rev03-spans.csv` | Closest point and range for all 61 spans |
 | `data/Mewa-Changhe-Rev03-height-every-5m.csv` | Height of the wire at 3,868 points along the line |
