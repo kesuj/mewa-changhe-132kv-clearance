@@ -1,43 +1,47 @@
-# Mewa-Changhe 132 kV line: bottom conductor height above the ground
+# Mewa-Changhe 132 kV line: how high is the lowest wire above the ground?
 
-How high the bottom conductor is above the ground at all 62 towers and along all 61 spans of the Mewa-Changhe (Dhungesanghu) 132 kV double-circuit line in Taplejung, eastern Nepal. Based on the approved tower schedule Rev-03.
+Heights of the lowest cross-arm at all 62 towers, and of the lowest wire along all 61 spans, of the Mewa-Changhe (Dhungesanghu) 132 kV double-circuit line in Taplejung, eastern Nepal. Worked out from the approved tower schedule Rev-03.
 
 **Open the page:** https://kesuj.github.io/mewa-changhe-132kv-clearance/
 
 ## The answer
 
-- **At the towers:** 17 to 26 m. A normal tower has its bottom cross-arm 17 m above the ground; each tower's body extension is added to that.
-- **Between the towers:** typically 14.3 m at the lowest point of a span, at maximum sag (85°C). 52 of 61 spans have at least 7.0 m on the estimate.
+**At the towers.** The lowest cross-arm, which holds the lowest wire, is:
 
-> This is an independent desktop check. The approved survey plan and profile and the stringing charts remain the authority for construction.
+- **17 to 26 m** above the ground by design, at the centre of the tower: 17 m on a normal tower, plus the extra height of that tower (0 to 9 m in the schedule).
+- **14 to 31 m** measured down the legs. Most towers stand on slopes, so their four legs differ in length. Down a leg, the height is 17 m plus the length of that leg.
+
+**Between the towers.** The lowest wire is about 14 m above the ground at its closest point on a typical span, when it is hottest (85°C) and hangs lowest. 52 of 61 spans have at least 7 m on the best estimate.
+
+> This is a check made from a desk. For building work, the approved survey drawing and stringing charts have the final word.
 
 ## What the page shows
 
-- The lowest height in every span with its 68% and 90% range
-- For each span: a profile, the height every 5 m, crossings, trees and forest, sag at other temperatures, and stringing notes
-- For each tower: type, body extension, ground level, conductor level, height above ground, and position (MUTM and WGS84)
-- A 3D terrain map, a long section of the whole line, and sortable tables
-- Downloads for Excel (CSV), AutoCAD (DXF), PLS-CADD and Google Earth
-- Design values (cross-arm height, tensions, required height) that can be changed; everything recalculates
+- A drawing of every tower on its slope, with the height at the centre and down each leg
+- A chart and a table of all 62 towers
+- For each span: a side view, the closest point of the wire to the ground with its likely range, the height every 5 m, and what the line crosses
+- A 3D map of the line
+- A plain list of what is known, what is estimated and what is assumed
+- Downloads for Excel (CSV), AutoCAD (DXF), PLS-CADD and Google Earth, and a printable report
 
 ## How it was worked out
 
-1. **Conductor.** Tower levels, types, extensions and the hot tension come from Rev-03. The 17 m to the bottom cross-arm comes from NEA's 132 kV specification for DB, DC, DD and DF towers. ACSR Bear cooled from the hot tension at 85°C to 0°C on a 350 m ruling span gives 3,007 kg; the schedule gives 3,009 kg.
-2. **Ground.** Surveyed at the towers. Between them, FABDEM (70%) and SRTM (30%) terrain, aligned to NASA ICESat-2 laser ground heights and tied to the surveyed tower levels.
-3. **Accuracy.** Tested on laser passes left out in turn, the ground between towers is within ±4.2 m for 68% of points and ±9.6 m for 90%: better on gentle ground, worse on slopes above 35°.
-4. **Position.** The schedule coordinates are Nepal MUTM (Everest 1830). The standard conversion to WGS84 leaves about 14 m to the south in this area, which has been corrected.
+1. **Towers.** Ground levels, extra heights and leg lengths come from the schedule. The 17 m for a normal tower is the NEA standard for this kind of tower; the tower drawing has the exact figure.
+2. **Wire.** The pull and weight of the wire come from the schedule. Cooling the wire from 85°C to 0°C on a 350 m span gives 3,007 kg; the schedule gives 3,009 kg.
+3. **Ground between towers.** Satellite terrain (FABDEM 70%, SRTM 30%), aligned to NASA ICESat-2 laser measurements and tied to the surveyed tower levels. Tested on laser passes left out in turn, it is within about 4 m two times out of three and within about 10 m nine times out of ten; worse on very steep ground.
+4. **Position.** The schedule coordinates are Nepal MUTM (Everest 1830). The standard conversion to WGS84 leaves about 14 m to the south here, which has been corrected.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `index.html` | The interactive page. Works offline apart from the 3D map and fonts |
-| `data/Mewa-Changhe-Rev03-towers.csv` | All 62 towers |
-| `data/Mewa-Changhe-Rev03-spans.csv` | Lowest height and ranges for all 61 spans |
-| `data/Mewa-Changhe-Rev03-height-every-5m.csv` | Height at 3,868 points along the line |
-| `data/Mewa-Changhe-Rev03-long-profile.dxf` | Long profile for AutoCAD (vertical scale ×5) |
-| `data/Mewa-Changhe-Rev03-terrain-for-PLS-CADD.csv` | 34,272 ground points and 62 towers, in MUTM and Rev-03 levels |
-| `data/Mewa-Changhe-Rev03-GoogleEarth.kml` | Towers and conductor in 3D |
+| `index.html` | The page. Works offline apart from the 3D map and fonts |
+| `data/Mewa-Changhe-Rev03-towers.csv` | All 62 towers: height by design and down each leg |
+| `data/Mewa-Changhe-Rev03-spans.csv` | Closest point and range for all 61 spans |
+| `data/Mewa-Changhe-Rev03-height-every-5m.csv` | Height of the wire at 3,868 points along the line |
+| `data/Mewa-Changhe-Rev03-long-profile.dxf` | Side view of the whole line for AutoCAD (vertical scale ×5) |
+| `data/Mewa-Changhe-Rev03-terrain-for-PLS-CADD.csv` | 34,272 ground points and 62 towers, in MUTM and schedule levels |
+| `data/Mewa-Changhe-Rev03-GoogleEarth.kml` | Towers and wire in 3D |
 
 ## Data sources and licences
 
