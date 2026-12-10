@@ -25,7 +25,7 @@ The schedule lists no leg lengths for AP1 and AP2, so those two towers have the 
 
 - A drawing of every tower on its slope, with the height at the centre and down each leg
 - A chart and a table of all 62 towers
-- For each span: a side view, the closest point of the wire to the ground with its likely range, the height every 5 m, and what the line crosses
+- For each span: a side view, the closest point of the wire to the ground (best estimate), the height every 5 m, and what the line crosses
 - A 3D map of the line
 - A plain list of what is known, what is estimated and what is assumed
 - Downloads for Excel (CSV), AutoCAD (DXF), PLS-CADD and Google Earth, and a printable report
@@ -34,7 +34,7 @@ The schedule lists no leg lengths for AP1 and AP2, so those two towers have the 
 
 1. **Towers.** Ground levels, extra heights and leg lengths come from the schedule. The 17 m for a normal tower is the NEA standard for this kind of tower; the tower drawing has the exact figure.
 2. **Wire.** The pull and weight of the wire come from the schedule. Cooling the wire from 85°C to 0°C on a 350 m span gives 3,007 kg; the schedule gives 3,009 kg.
-3. **Ground between towers.** Satellite terrain (FABDEM 70%, SRTM 30%), aligned to NASA ICESat-2 laser measurements and tied to the surveyed tower levels. Tested on laser passes left out in turn, it is within about 4 m two times out of three and within about 10 m nine times out of ten; worse on very steep ground.
+3. **Ground between towers.** Satellite terrain (FABDEM 70%, SRTM 30%), aligned to NASA ICESat-2 laser measurements and tied to the surveyed tower levels. Tested on laser passes left out in turn, it is usually within about 4 m, and less accurate on very steep ground. Heights between towers are best estimates.
 4. **Position.** The schedule coordinates are Nepal MUTM (Everest 1830). The standard conversion to WGS84 leaves about 14 m to the south here, which has been corrected.
 
 ## Files
@@ -45,7 +45,7 @@ The schedule lists no leg lengths for AP1 and AP2, so those two towers have the 
 | `Mewa-Changhe-Height-Report.pdf` | The report: the answer, every tower, every span, an example span, and what was assumed |
 | `Mewa-Changhe-Height.xlsx` | The Excel file: change the 17 m or the 7 m rule and every height recalculates |
 | `data/Mewa-Changhe-Rev03-towers.csv` | All 62 towers: height by design and down each leg |
-| `data/Mewa-Changhe-Rev03-spans.csv` | Closest point and range for all 61 spans |
+| `data/Mewa-Changhe-Rev03-spans.csv` | Closest point (best estimate) for all 61 spans |
 | `data/Mewa-Changhe-Rev03-height-every-5m.csv` | Height of the wire at 3,868 points along the line |
 | `data/Mewa-Changhe-Rev03-long-profile.dxf` | Side view of the whole line for AutoCAD (vertical scale ×5) |
 | `data/Mewa-Changhe-Rev03-terrain-for-PLS-CADD.csv` | 34,272 ground points and 62 towers, in MUTM and schedule levels |
