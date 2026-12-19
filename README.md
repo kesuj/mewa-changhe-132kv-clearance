@@ -3,7 +3,7 @@
 Bottom cross-arm height above ground at each of the 62 towers, and ground clearance of the bottom conductor in each of the 61 spans, of the Mewa-Changhe (Dhungesanghu) 132 kV double-circuit line, Taplejung, Nepal. Desk study from the Approved Tower Schedule Rev-03.
 
 - Online version: https://kesuj.github.io/mewa-changhe-132kv-clearance/
-- Report (PDF, 8 pages): https://kesuj.github.io/mewa-changhe-132kv-clearance/Mewa-Changhe-Height-Report.pdf
+- Report (PDF, 7 pages): https://kesuj.github.io/mewa-changhe-132kv-clearance/Mewa-Changhe-Height-Report.pdf
 - Workbook (XLSX, live formulas): https://kesuj.github.io/mewa-changhe-132kv-clearance/Mewa-Changhe-Height.xlsx
 
 ## Summary of results

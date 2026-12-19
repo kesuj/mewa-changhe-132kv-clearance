@@ -146,31 +146,6 @@ h1,h2,h3{font-family:"IBM Plex Sans",system-ui,sans-serif;font-stretch:normal;fo
 
   <section class="panel" aria-labelledby="tblH"><div class="hd"><h2 id="tblH">Span schedule</h2><span class="small">Select a heading to sort, or a row to open the span</span></div><div class="scroll" style="max-height:520px;border:0"><table id="tbl"><thead></thead><tbody></tbody></table></div></section>
 
-  <section class="panel" aria-labelledby="sureH">
-    <div class="hd"><h2 id="sureH">Basis, assumptions and limitations</h2></div>
-    <div class="bd">
-      <div class="scroll"><table class="sure">
-        <thead><tr><th class="l">Item</th><th class="l">Basis</th><th class="l">Effect if different</th></tr></thead>
-        <tbody>
-          <tr class="grp"><td colspan="3">From Tower Schedule Rev-03</td></tr>
-          <tr><td class="l">Tower positions and ground level at tower centre</td><td class="l">Surveyed values in Rev-03</td><td class="l">-</td></tr>
-          <tr><td class="l">Body extension, leg extensions and raised chimneys</td><td class="l">Rev-03. Leg extensions are not given for AP1 and AP2</td><td class="l">-</td></tr>
-          <tr><td class="l">Conductor unit weight and tensions</td><td class="l">Rev-03 (Wc, T hot, T cold)</td><td class="l">-</td></tr>
-          <tr class="grp"><td colspan="3">Estimated</td></tr>
-          <tr><td class="l">Ground level between towers</td><td class="l">Terrain model (FABDEM, SRTM) adjusted to ICESat-2 laser altimetry and tied to the surveyed tower levels. Typical accuracy about ±4 m; lower on steep terrain</td><td class="l">Governs the accuracy of the clearances in span. Superseded by the survey profile</td></tr>
-          <tr class="grp"><td colspan="3">Assumed</td></tr>
-          <tr><td class="l">Bottom cross-arm height of normal tower: 17.0 m</td><td class="l">NEA 132 kV specification (17 m for all tower types except DA). To be confirmed from the tower drawing</td><td class="l">All heights and clearances change by the same amount</td></tr>
-          <tr><td class="l">Body extension is provided by the leg extensions listed, without separate body panels</td><td class="l">Towers with a larger body extension have longer legs at all four corners</td><td class="l">With separate body panels, heights at the legs increase by 3 to 9 m at those towers</td></tr>
-          <tr><td class="l">Conductor attachment height in span calculations: 17.0 m + body extension</td><td class="l">As used in Rev-03</td><td class="l">At 39 towers the mean leg extension exceeds the body extension by 1 to 7 m. With level ground at those towers the attachment is higher, and 56 instead of 52 spans reach 7.0 m</td></tr>
-          <tr><td class="l">AP2, type DD(BB-3): body extension +3.0 m</td><td class="l">Derived from the height differences in Rev-03. To be confirmed</td><td class="l">Affects AP2 and the adjacent spans only. With -3.0 m: 9.2 m and 14.7 m</td></tr>
-          <tr><td class="l">Tension equal in all spans (T hot)</td><td class="l">As Rev-03</td><td class="l">Clearances in span change by up to about ±1.7 m</td></tr>
-          <tr><td class="l">Required ground clearance: 7.0 m</td><td class="l">NEA 132 kV specifications</td><td class="l">Status only</td></tr>
-          <tr><td class="l">Still air; clearance taken on the centre line</td><td class="l">Normal for a clearance check</td><td class="l">Outer phases are about 4.5 m off the centre line. On side slopes the ground under the uphill phase is typically 2 m higher (up to 4 m); five further spans would then be below 7.0 m</td></tr>
-        </tbody></table></div>
-      <p class="small" style="margin:var(--s3) 0 0;font-size:14px;color:var(--ink)">Desk study. For construction, the approved survey profile, tower drawings and stringing charts govern.</p>
-    </div>
-  </section>
-
   <section class="panel" aria-labelledby="enH">
     <div class="hd"><h2 id="enH">Data, method and references</h2></div>
     <div class="bd">
@@ -520,7 +495,7 @@ function makeReport(){
    <h2>1. Scope</h2><p>This note gives the height of the bottom cross-arm above ground at each of the ${T.length} towers, and the ground clearance of the bottom conductor at maximum sag in each of the ${n} spans. Tower data are from the Approved Tower Schedule Rev-03. Ground level between towers is from a terrain model, so the clearances in span are estimates to be verified against the survey profile.</p>
    <h2 class="n">2. Design data</h2><table class="dd"><tbody>${row('Line','132 kV double circuit, '+T[0].id+' to '+T[T.length-1].id+': '+T.length+' towers, '+n+' spans, '+fmt(T[T.length-1].ch/1000,1)+' km')}${row('Reference document','Approved Tower Schedule Rev-03')}${row('Conductor','ACSR Bear, '+fmt(A.wc,3)+' kg/m')}${row('Tension at 85°C, maximum sag',fmt(A.th,2)+' kg')}${row('Tension at 0°C',fmt(A.tc,2)+' kg')}${row('Bottom cross-arm height above ground, normal tower',fmt(A.h0,1)+' m (NEA 132 kV specification; to be confirmed from the tower drawing)')}${row('Required ground clearance',rq()+' m (NEA 132 kV specifications)')}${row('Coordinates and levels','MUTM 87°E (Everest 1830); levels as Rev-03')}</tbody></table>
    <h2 class="n">3. Summary of results</h2><table class="dd"><tbody>${row('Bottom cross-arm height above ground, at tower centre',`<b>${fmt(Math.min(...hs),1)} to ${fmt(Math.max(...hs),1)} m</b>`)}${row('Bottom cross-arm height above ground, at legs A to D',`<b>${fmt(Math.min(...al),1)} to ${fmt(Math.max(...al),1)} m</b>`)}${row('Minimum ground clearance of bottom conductor, median of '+n+' spans',`<b>${fmt(mins[Math.floor(n/2)],1)} m</b>`)}${row('Spans with a minimum clearance of '+rq()+' m or more',`<b>${R.filter(c=>c.min.c>=A.req).length} of ${n}</b>`)}${row('Status: OK / Marginal / Check',`<b>${ct('ok')} / ${ct('warn')} / ${ct('bad')}</b>`)}${row('Spans with status Check',bad)}</tbody></table>
-   <p class="cap" style="margin-top:3mm">Tower by tower: Table 1. Span by span: Table 2. Basis and assumptions: section 8.</p></section>
+   <p class="cap" style="margin-top:3mm">Tower by tower: Table 1. Span by span: Table 2.</p></section>
   <section><h2>4. Bottom cross-arm height above ground</h2><div class="fig"><div id="twFigR"></div><div>${twBig}<p class="cap" style="margin-top:2mm">Body extension, leg extensions and raised chimneys (RC) are from Rev-03.</p></div></div>
    <p class="cap">Typical tower: ${T[3].id}, ${esc(T[3].type)}. Bottom cross-arm ${fmt(hAt(3),1)} m above ground at tower centre; at legs ${legH(3).map((v,k)=>`${'ABCD'[k]} ${fmt(v,1)} m`).join(', ')}.</p>
    <h3>All towers</h3><div class="legend" style="margin-bottom:1mm"><span><i class="dot" style="background:var(--hot)"></i>At tower centre</span><span><i style="border-color:var(--ink);border-top-width:6px;opacity:.4"></i>Range over legs A to D</span></div><svg class="chart" id="twChart"></svg></section>
@@ -534,8 +509,7 @@ function makeReport(){
    <li><b>Normal tower height.</b> 7.1 m clearance + 9.47 m sag on a 350 m basic span + 0.5 m = 17.07 m, consistent with ${fmt(A.h0,1)} m.</li>
    <li><b>Conductor.</b> A change of state from 85°C to 0°C on a 350 m ruling span gives 3,007 kg, against 3,009 kg in Rev-03.</li>
    <li><b>Tower positions.</b> The Rev-03 coordinates (MUTM 87°E) were checked against 2024 satellite imagery of the tower sites.</li>
-   <li><b>Terrain model.</b> Checked against NASA ICESat-2 laser altimetry on 22 dates: typically within about ±4 m, with lower accuracy on steep terrain.</li></ul></section>
-  <section><h2>8. Basis, assumptions and limitations</h2>${sure}<p style="margin-top:4mm">Desk study. For construction, the approved survey profile, tower drawings and stringing charts govern.</p></section>
+   <li><b>Terrain model.</b> Checked against NASA ICESat-2 laser altimetry on 22 dates: typically within about ±4 m, with lower accuracy on steep terrain.</li></ul><p style="margin-top:4mm">Desk study. For construction, the approved survey profile, tower drawings and stringing charts govern.</p></section>
   </div>`;
   document.getElementById('twFigR').innerHTML=towerSVG(3,330,330);drawScene();const a=curT,b=cur;curT=-9;drawTowers();curT=a;cur=-9;drawOver();cur=b;document.documentElement.dataset.rep='1';
 }
